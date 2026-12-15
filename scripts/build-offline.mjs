@@ -1,0 +1,2 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');const html=read('index.html'),engine=read('engine.mjs').replace(/^export /gm,'');const out=html.replace('<script type="module">\nimport {run} from "./engine.mjs";','<script>\n'+engine);if(out===html)throw Error('Bundle marker missing');const path=new URL('../play.html',import.meta.url);if(process.argv.includes('--check')){if(readFileSync(path,'utf8')!==out)throw Error('Stale bundle')}else writeFileSync(path,out);

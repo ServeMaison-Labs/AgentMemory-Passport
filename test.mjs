@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {run} from './engine.mjs';
+test('seeded reproducibility and finite metrics',()=>{for(const seed of [0,1,42,99]){const a=run(seed,100);assert.deepEqual(a,run(seed,100));assert.equal(a.seed,seed);assert.equal(a.rounds,100);assert.ok(Object.values(a.metrics).every(Number.isFinite));assert.ok(a.rows.length>0)}});test('invalid inputs rejected',()=>{assert.throws(()=>run(-1,100),RangeError);assert.throws(()=>run(42,1001),RangeError)});
